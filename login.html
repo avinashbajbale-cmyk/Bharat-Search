@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Search Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #071526;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #142b45;
+            padding: 35px;
+            width: 380px;
+            max-width: 90%;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px solid #00e5ff;
+        }
+
+        h1 {
+            color: #00e5ff;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 2px solid #00e5ff;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: #00e5ff;
+            color: #071526;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: white;
+        }
+
+        .switch {
+            color: #00e5ff;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🇮🇳 Bharat Search</h1>
+
+    <div id="loginForm">
+
+        <h2>🔐 Login</h2>
+
+        <input type="text" id="loginUsername" placeholder="Enter Username">
+
+<input type="password" id="loginPassword" placeholder="Enter Password">
+
+<button onclick="loginUser()">Login</button>
+
+        <p class="switch" onclick="showSignup()">
+            Create New Account? Signup
+        </p>
+
+    </div>
+
+    <div id="signupForm" class="hidden">
+
+        <h2>📝 Signup</h2>
+
+        <input type="text" id="fullname" placeholder="Enter Full Name">
+
+        <input type="text" id="signupUsername" placeholder="Create Username">
+        <input type="password" id="signupPassword" placeholder="Create Password">
+
+     <button onclick="signupUser()">Signup</button>  
+
+        <p class="switch" onclick="showLogin()">
+            Already have an Account? Login
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+function showSignup() {
+    document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("signupForm").classList.remove("hidden");
+}
+
+function showLogin() {
+    document.getElementById("signupForm").classList.add("hidden");
+    document.getElementById("loginForm").classList.remove("hidden");
+}
+
+async function signupUser() {
+    const fullname = document.getElementById("fullname").value.trim();
+    const username = document.getElementById("signupUsername").value.trim();
+    const password = document.getElementById("signupPassword").value;
+
+    if (!fullname || !username || !password) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/signup", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                fullname: fullname,
+                username: username,
+                password: password
+            })
+        });
+
+        const result = await response.json();
+        alert(result.message);
+
+        if (response.ok) {
+            showLogin();
+        }
+
+    } catch (error) {
+        alert("Server connection failed!");
+    }
+}
+async function loginUser() {
+
+    const username = document.getElementById("loginUsername").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    if (!username || !password) {
+        alert("Please enter username and password!");
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert("Login successful!");
+          window.location.href = "/dashboard"; 
+        } else {
+            alert(result.message);
+        }
+
+    } catch (error) {
+        alert("Server connection failed!");
+    }
+}
+</script>
