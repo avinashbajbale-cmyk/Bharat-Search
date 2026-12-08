@@ -1,4 +1,4 @@
-```javascript
+
 // Bharat Search Smart Search
 
 const searchBox = document.getElementById("searchBox");
