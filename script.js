@@ -1,86 +1,142 @@
-function saveSearch(query) {
-    let history = JSON.parse(localStorage.getItem("bharatHistory")) || [];
+```javascript
+// Bharat Search Smart Search
 
-    history = history.filter(item => item !== query);
-    history.unshift(query);
-    history = history.slice(0, 10);
+const searchBox = document.getElementById("searchBox");
 
-    localStorage.setItem("bharatHistory", JSON.stringify(history));
+const suggestionWords = [
+    "Artificial Intelligence",
+    "India",
+    "Technology",
+    "Science",
+    "Space",
+    "Education",
+    "Computer",
+    "Programming",
+    "Python",
+    "Latest News",
+    "ISRO",
+    "Bharat AI"
+];
+
+function showSuggestions() {
+    const oldBox = document.getElementById("suggestionBox");
+
+    if (oldBox) {
+        oldBox.remove();
+    }
+
+    const value = searchBox.value.trim().toLowerCase();
+
+    if (!value) return;
+
+    const matches = suggestionWords.filter(word =>
+        word.toLowerCase().includes(value)
+    );
+
+    if (matches.length === 0) return;
+
+    const box = document.createElement("div");
+    box.id = "suggestionBox";
+
+    box.style.background = "#173c56";
+    box.style.color = "white";
+    box.style.maxWidth = "650px";
+    box.style.margin = "10px auto";
+    box.style.borderRadius = "12px";
+    box.style.padding = "10px";
+
+    matches.forEach(word => {
+        const item = document.createElement("div");
+
+        item.textContent = "🔍 " + word;
+        item.style.padding = "12px";
+        item.style.cursor = "pointer";
+
+        item.onclick = function () {
+            searchBox.value = word;
+            box.remove();
+            searchBharat();
+        };
+
+        box.appendChild(item);
+    });
+
+    searchBox.parentElement.insertAdjacentElement("afterend", box);
+}
+
+if (searchBox) {
+    searchBox.addEventListener("input", showSuggestions);
 }
 
 function searchBharat() {
-    let query = document.getElementById("searchBox").value.trim();
+    const query = searchBox.value.trim();
 
-    if (query === "") {
+    if (!query) {
         alert("Please enter something to search!");
         return;
     }
 
-    saveSearch(query);
+    saveHistory(query);
 
     window.location.href =
-        "results.html?q=" + encodeURIComponent(query);
+        "/results.html?q=" + encodeURIComponent(query);
 }
 
-function searchCategory(type) {
-    let query = document.getElementById("searchBox").value.trim();
+function searchCategory(category) {
+    const query = searchBox.value.trim();
 
-    if (query === "") {
+    if (!query) {
         alert("Please enter something to search!");
         return;
     }
 
-    saveSearch(query);
+    saveHistory(query);
 
     window.location.href =
-        "results.html?q=" + encodeURIComponent(query) + "&type=" + type;
+        "/results.html?q=" + encodeURIComponent(query) +
+        "&type=" + encodeURIComponent(category);
+}
+
+function saveHistory(query) {
+    let history = JSON.parse(
+        localStorage.getItem("bharatHistory") || "[]"
+    );
+
+    history = history.filter(item => item !== query);
+    history.unshift(query);
+
+    history = history.slice(0, 10);
+
+    localStorage.setItem(
+        "bharatHistory",
+        JSON.stringify(history)
+    );
 }
 
 function showHistory() {
-    let history = JSON.parse(localStorage.getItem("bharatHistory")) || [];
-
     const historyList = document.getElementById("historyList");
 
     if (!historyList) return;
 
+    const history = JSON.parse(
+        localStorage.getItem("bharatHistory") || "[]"
+    );
+
     historyList.innerHTML = "";
 
     history.forEach(item => {
-        const row = document.createElement("div");
+        const button = document.createElement("button");
 
-        row.style.margin = "10px";
+        button.textContent = item;
+        button.style.margin = "5px";
 
-        const searchButton = document.createElement("button");
-        searchButton.innerText = "🔍 " + item;
-
-        searchButton.onclick = function() {
-            window.location.href =
-                "results.html?q=" + encodeURIComponent(item);
+        button.onclick = function () {
+            searchBox.value = item;
+            searchBharat();
         };
 
-        const deleteButton = document.createElement("button");
-        deleteButton.innerText = "❌";
-        deleteButton.style.marginLeft = "8px";
-
-        deleteButton.onclick = function() {
-            deleteHistoryItem(item);
-        };
-
-        row.appendChild(searchButton);
-        row.appendChild(deleteButton);
-
-        historyList.appendChild(row);
+        historyList.appendChild(button);
     });
-}
-
-function deleteHistoryItem(query) {
-    let history = JSON.parse(localStorage.getItem("bharatHistory")) || [];
-
-    history = history.filter(item => item !== query);
-
-    localStorage.setItem("bharatHistory", JSON.stringify(history));
-
-    showHistory();
 }
 
 function clearHistory() {
@@ -89,3 +145,4 @@ function clearHistory() {
 }
 
 showHistory();
+```
