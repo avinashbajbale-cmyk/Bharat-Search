@@ -1,5 +1,4 @@
-
-// Bharat Search Smart Search
+// BHARAT SEARCH - SMART SEARCH
 
 const searchBox = document.getElementById("searchBox");
 
@@ -15,18 +14,20 @@ const suggestionWords = [
     "Python",
     "Latest News",
     "ISRO",
-    "Bharat AI"
+    "Bharat AI",
+    "World News",
+    "Mobile Technology",
+    "History of India"
 ];
 
+// SMART SUGGESTIONS
 function showSuggestions() {
-    const oldBox = document.getElementById("suggestionBox");
+    if (!searchBox) return;
 
-    if (oldBox) {
-        oldBox.remove();
-    }
+    const oldBox = document.getElementById("suggestionBox");
+    if (oldBox) oldBox.remove();
 
     const value = searchBox.value.trim().toLowerCase();
-
     if (!value) return;
 
     const matches = suggestionWords.filter(word =>
@@ -68,7 +69,10 @@ if (searchBox) {
     searchBox.addEventListener("input", showSuggestions);
 }
 
+// MAIN SEARCH
 function searchBharat() {
+    if (!searchBox) return;
+
     const query = searchBox.value.trim();
 
     if (!query) {
@@ -82,7 +86,10 @@ function searchBharat() {
         "/results.html?q=" + encodeURIComponent(query);
 }
 
+// CATEGORY SEARCH
 function searchCategory(category) {
+    if (!searchBox) return;
+
     const query = searchBox.value.trim();
 
     if (!query) {
@@ -97,6 +104,7 @@ function searchCategory(category) {
         "&type=" + encodeURIComponent(category);
 }
 
+// SAVE SEARCH HISTORY
 function saveHistory(query) {
     let history = JSON.parse(
         localStorage.getItem("bharatHistory") || "[]"
@@ -104,7 +112,6 @@ function saveHistory(query) {
 
     history = history.filter(item => item !== query);
     history.unshift(query);
-
     history = history.slice(0, 10);
 
     localStorage.setItem(
@@ -113,6 +120,7 @@ function saveHistory(query) {
     );
 }
 
+// SHOW SEARCH HISTORY
 function showHistory() {
     const historyList = document.getElementById("historyList");
 
@@ -131,18 +139,20 @@ function showHistory() {
         button.style.margin = "5px";
 
         button.onclick = function () {
-            searchBox.value = item;
-            searchBharat();
+            if (searchBox) {
+                searchBox.value = item;
+                searchBharat();
+            }
         };
 
         historyList.appendChild(button);
     });
 }
 
+// CLEAR HISTORY
 function clearHistory() {
     localStorage.removeItem("bharatHistory");
     showHistory();
 }
 
 showHistory();
-
