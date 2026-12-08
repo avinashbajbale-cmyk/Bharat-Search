@@ -228,7 +228,7 @@
             }
 
             const data = await response.json();
-
+window.imageGrid = null;
             resultsBox.innerHTML = "";
 
             if (!data.results || data.results.length === 0) {
