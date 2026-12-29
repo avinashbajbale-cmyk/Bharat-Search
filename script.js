@@ -83,8 +83,8 @@ function searchBharat() {
 
     saveHistory(query);
 
-    window.location.href =
-        "/results.html?q=" + encodeURIComponent(query);
+   window.location.href =
+    "results.html?q=" + encodeURIComponent(query);
 }
 
 // CATEGORY SEARCH
