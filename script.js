@@ -1,3 +1,4 @@
+```javascript
 // BHARAT SEARCH - SMART SEARCH
 
 const searchBox = document.getElementById("searchBox");
@@ -118,6 +119,8 @@ function saveHistory(query) {
         "bharatHistory",
         JSON.stringify(history)
     );
+
+    showHistory();
 }
 
 // SHOW SEARCH HISTORY
@@ -152,7 +155,18 @@ function showHistory() {
 // CLEAR HISTORY
 function clearHistory() {
     localStorage.removeItem("bharatHistory");
-    showHistory();
+
+    const historyList = document.getElementById("historyList");
+
+    if (historyList) {
+        historyList.innerHTML = "";
+    }
+
+    alert("Search history cleared successfully!");
 }
 
-showHistory();
+// LOAD HISTORY
+document.addEventListener("DOMContentLoaded", function () {
+    showHistory();
+});
+```
