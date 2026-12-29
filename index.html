@@ -1,192 +1,438 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bharat Search</title>
+
+    <title>Bharat Search - Indian Search Engine</title>
+
+    <meta name="description" content="Bharat Search - Search the World with India's Search Engine.">
+    <meta name="theme-color" content="#071526">
 
     <style>
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
         body {
-            margin: 0;
             min-height: 100vh;
-            background: linear-gradient(135deg, #071526, #102d46);
+            background: #071526;
             color: white;
             font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 20px;
+            overflow-x: hidden;
         }
 
-        .top-bar {
+        /* BACKGROUND */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: #00e5ff;
+            opacity: 0.06;
+            filter: blur(150px);
+            top: -200px;
+            left: -200px;
+            z-index: -1;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
             display: flex;
-            justify-content: flex-end;
-            max-width: 1000px;
-            margin: 10px auto;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .brand span {
+            color: #00e5ff;
         }
 
         .login-btn {
+            text-decoration: none;
             background: #00e5ff;
             color: #071526;
             padding: 12px 22px;
-            border-radius: 25px;
-            text-decoration: none;
+            border-radius: 30px;
             font-weight: bold;
+            transition: 0.3s;
         }
 
-        .container {
-            margin: 70px auto 30px;
-            max-width: 750px;
+        .login-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN */
+
+        .main {
+            max-width: 900px;
+            margin: 90px auto 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .flag {
+            font-size: 45px;
+            margin-bottom: 15px;
         }
 
         .logo {
-            font-size: 42px;
-            font-weight: bold;
-            background: linear-gradient(90deg, #ff9933, white, #138808);
-            color: transparent;
-            background-clip: text;
+            font-size: 58px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(
+                90deg,
+                #ff9933,
+                #ffffff,
+                #138808
+            );
             -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
         .subtitle {
-            color: #b9d5e8;
-            font-size: 17px;
-            margin-bottom: 35px;
+            font-size: 18px;
+            color: #b8d5e8;
+            margin-top: 18px;
+            margin-bottom: 40px;
+        }
+
+        /* SEARCH */
+
+        .search-wrapper {
+            max-width: 700px;
+            margin: auto;
         }
 
         .search-box {
             display: flex;
-            gap: 10px;
-            max-width: 650px;
-            margin: auto;
+            align-items: center;
+            background: #102b42;
+            border: 2px solid #00e5ff;
+            border-radius: 50px;
+            padding: 7px;
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.12);
+            transition: 0.3s;
+        }
+
+        .search-box:focus-within {
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.3);
         }
 
         #searchBox {
             flex: 1;
             min-width: 0;
-            padding: 16px;
-            border-radius: 30px;
-            border: 2px solid #00e5ff;
+            background: transparent;
+            border: none;
             outline: none;
-            font-size: 16px;
+            padding: 15px 20px;
+            color: white;
+            font-size: 17px;
         }
 
-        button {
-            cursor: pointer;
-            border: none;
-            border-radius: 25px;
-            padding: 13px 20px;
+        #searchBox::placeholder {
+            color: #9bb6c9;
+        }
+
+        .search-btn {
             background: #00e5ff;
             color: #071526;
+            border: none;
+            border-radius: 40px;
+            padding: 15px 25px;
+            font-size: 16px;
             font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
         }
 
+        .search-btn:hover {
+            background: white;
+        }
+
+        /* CATEGORIES */
+
         .categories {
-            margin: 25px 0;
             display: flex;
             justify-content: center;
-            gap: 12px;
             flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
         }
 
         .categories button {
-            background: #173c56;
+            background: #102b42;
             color: white;
-            border: 1px solid #00e5ff;
+            border: 1px solid #244b65;
+            padding: 13px 22px;
+            border-radius: 30px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
         }
 
+        .categories button:hover {
+            border-color: #00e5ff;
+            background: #173c56;
+            transform: translateY(-3px);
+        }
+
+        /* SEARCH HISTORY */
+
         .history-section {
-            margin: 55px auto 20px;
-            max-width: 600px;
-            padding: 20px;
-            background: #102b42;
-            border-radius: 15px;
+            max-width: 650px;
+            margin: 65px auto 0;
+            padding: 25px;
+            background: rgba(16, 43, 66, 0.75);
+            border: 1px solid #244b65;
+            border-radius: 18px;
+        }
+
+        .history-section h3 {
+            color: #00e5ff;
+            font-size: 19px;
+            margin-bottom: 20px;
         }
 
         #historyList {
-            color: #c9e4f5;
-            overflow-wrap: anywhere;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
         }
+
+        #historyList button {
+            background: #173c56;
+            color: white;
+            border: 1px solid #244b65;
+            padding: 9px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        #historyList button:hover {
+            border-color: #00e5ff;
+        }
+
+        .clear-btn {
+            margin-top: 20px;
+            background: transparent;
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+            padding: 9px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .clear-btn:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        /* FOOTER */
 
         footer {
-            margin-top: 60px;
-            color: #9bb6c9;
+            text-align: center;
+            padding: 35px 15px;
+            margin-top: 50px;
+            color: #8da9bd;
             font-size: 14px;
+            border-top: 1px solid #173c56;
         }
 
+        footer span {
+            color: #00e5ff;
+        }
+
+        /* MOBILE */
+
         @media (max-width: 600px) {
-            .container {
-                margin-top: 45px;
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .login-btn {
+                padding: 10px 15px;
+                font-size: 13px;
+            }
+
+            .main {
+                margin-top: 55px;
+                padding: 15px;
             }
 
             .logo {
-                font-size: 30px;
+                font-size: 35px;
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 15px;
+                margin-bottom: 30px;
             }
 
             .search-box {
+                border-radius: 20px;
                 flex-direction: column;
+                padding: 10px;
             }
 
             #searchBox {
                 width: 100%;
+                padding: 15px;
+                text-align: center;
             }
 
-            .search-box button {
+            .search-btn {
                 width: 100%;
             }
+
+            .categories {
+                gap: 10px;
+            }
+
+            .categories button {
+                padding: 11px 16px;
+                font-size: 13px;
+            }
+
+            .history-section {
+                margin-top: 45px;
+                padding: 20px 12px;
+            }
         }
+
     </style>
 </head>
 
 <body>
 
-    <div class="top-bar">
-        <a href="/login.html" class="login-btn">🔐 Login / Sign Up</a>
-    </div>
+    <!-- NAVBAR -->
 
-    <div class="container">
+    <nav class="navbar">
 
-        <h1 class="logo">🇮🇳 BHARAT SEARCH</h1>
+        <div class="brand">
+            🇮🇳 Bharat<span>Search</span>
+        </div>
+
+        <a href="/login.html" class="login-btn">
+            🔐 Login / Sign Up
+        </a>
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="flag">
+            🇮🇳
+        </div>
+
+        <h1 class="logo">
+            BHARAT SEARCH
+        </h1>
 
         <p class="subtitle">
-            Search the World with Bharat Search
+            Search the World with India's Search Engine
         </p>
 
-        <div class="search-box">
-            <input
-                type="text"
-                id="searchBox"
-                placeholder="Search anything..."
-                onkeydown="if(event.key === 'Enter') searchBharat()"
-            >
+        <!-- SEARCH BOX -->
 
-            <button onclick="searchBharat()">Search 🔍</button>
+        <div class="search-wrapper">
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchBox"
+                    placeholder="🔍 Search anything..."
+                    autocomplete="off"
+                    onkeydown="if(event.key === 'Enter') searchBharat()"
+                >
+
+                <button
+                    class="search-btn"
+                    onclick="searchBharat()"
+                >
+                    Search →
+                </button>
+
+            </div>
+
         </div>
+
+        <!-- SEARCH CATEGORIES -->
 
         <div class="categories">
-            <button onclick="searchCategory('images')">🖼️ Images</button>
-            <button onclick="searchCategory('videos')">🎬 Videos</button>
-            <button onclick="searchCategory('news')">📰 News</button>
+
+            <button onclick="searchCategory('images')">
+                🖼️ Images
+            </button>
+
+            <button onclick="searchCategory('videos')">
+                🎬 Videos
+            </button>
+
+            <button onclick="searchCategory('news')">
+                📰 News
+            </button>
+
         </div>
 
-        <div class="history-section">
-            <h3>🕘 Recent Searches</h3>
+        <!-- SEARCH HISTORY -->
+
+        <section class="history-section">
+
+            <h3>
+                🕘 Recent Searches
+            </h3>
+
             <div id="historyList"></div>
-            <br>
-            <button onclick="clearHistory()">Clear History</button>
-        </div>
 
-    </div>
+            <button
+                class="clear-btn"
+                onclick="clearHistory()"
+            >
+                🗑️ Clear History
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
 
     <footer>
-        © 2026 Bharat Search | Made in India 🇮🇳
+
+        © 2026 <span>Bharat Search</span>
+
+        <br><br>
+
+        Made with ❤️ in India 🇮🇳
+
     </footer>
+
+    <!-- JAVASCRIPT -->
 
     <script src="script.js"></script>
 
 </body>
 </html>
-```
