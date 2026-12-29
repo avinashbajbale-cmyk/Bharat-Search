@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Bharat Search - Indian Search Engine</title>
-
     <meta name="description" content="Bharat Search - Search the World with India's Search Engine.">
     <meta name="theme-color" content="#071526">
 
@@ -24,8 +24,6 @@
             overflow-x: hidden;
         }
 
-        /* BACKGROUND */
-
         body::before {
             content: "";
             position: fixed;
@@ -38,8 +36,6 @@
             left: -200px;
             z-index: -1;
         }
-
-        /* NAVBAR */
 
         .navbar {
             display: flex;
@@ -73,8 +69,6 @@
             transform: translateY(-2px);
         }
 
-        /* MAIN */
-
         .main {
             max-width: 900px;
             margin: 90px auto 0;
@@ -91,12 +85,7 @@
             font-size: 58px;
             font-weight: 900;
             letter-spacing: 2px;
-            background: linear-gradient(
-                90deg,
-                #ff9933,
-                #ffffff,
-                #138808
-            );
+            background: linear-gradient(90deg, #ff9933, #ffffff, #138808);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
@@ -108,8 +97,6 @@
             margin-top: 18px;
             margin-bottom: 40px;
         }
-
-        /* SEARCH */
 
         .search-wrapper {
             max-width: 700px;
@@ -162,8 +149,6 @@
             background: white;
         }
 
-        /* CATEGORIES */
-
         .categories {
             display: flex;
             justify-content: center;
@@ -188,8 +173,6 @@
             background: #173c56;
             transform: translateY(-3px);
         }
-
-        /* SEARCH HISTORY */
 
         .history-section {
             max-width: 650px;
@@ -241,8 +224,6 @@
             color: white;
         }
 
-        /* FOOTER */
-
         footer {
             text-align: center;
             padding: 35px 15px;
@@ -256,10 +237,7 @@
             color: #00e5ff;
         }
 
-        /* MOBILE */
-
         @media (max-width: 600px) {
-
             .navbar {
                 padding: 18px 5%;
             }
@@ -318,16 +296,12 @@
                 padding: 20px 12px;
             }
         }
-
     </style>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
-
     <nav class="navbar">
-
         <div class="brand">
             🇮🇳 Bharat<span>Search</span>
         </div>
@@ -335,29 +309,19 @@
         <a href="/login.html" class="login-btn">
             🔐 Login / Sign Up
         </a>
-
     </nav>
-
-    <!-- MAIN CONTENT -->
 
     <main class="main">
 
-        <div class="flag">
-            🇮🇳
-        </div>
+        <div class="flag">🇮🇳</div>
 
-        <h1 class="logo">
-            BHARAT SEARCH
-        </h1>
+        <h1 class="logo">BHARAT SEARCH</h1>
 
         <p class="subtitle">
             Search the World with India's Search Engine
         </p>
 
-        <!-- SEARCH BOX -->
-
         <div class="search-wrapper">
-
             <div class="search-box">
 
                 <input
@@ -376,40 +340,23 @@
                 </button>
 
             </div>
-
         </div>
-
-        <!-- SEARCH CATEGORIES -->
 
         <div class="categories">
-
-            <button onclick="searchCategory('images')">
-                🖼️ Images
-            </button>
-
-            <button onclick="searchCategory('videos')">
-                🎬 Videos
-            </button>
-
-            <button onclick="searchCategory('news')">
-                📰 News
-            </button>
-
+            <button onclick="searchCategory('images')">🖼️ Images</button>
+            <button onclick="searchCategory('videos')">🎬 Videos</button>
+            <button onclick="searchCategory('news')">📰 News</button>
         </div>
-
-        <!-- SEARCH HISTORY -->
 
         <section class="history-section">
 
-            <h3>
-                🕘 Recent Searches
-            </h3>
+            <h3>🕘 Recent Searches</h3>
 
             <div id="historyList"></div>
 
             <button
                 class="clear-btn"
-               onclick="alert('Button Working!')"
+                onclick="clearHistory()"
             >
                 🗑️ Clear History
             </button>
@@ -418,33 +365,14 @@
 
     </main>
 
-    <!-- FOOTER -->
-
     <footer>
-
         © 2026 <span>Bharat Search</span>
-
         <br><br>
-
         Made with ❤️ in India 🇮🇳
-
     </footer>
 
-    <!-- JAVASCRIPT -->
-<script>
-function clearHistory() {
-    localStorage.removeItem("bharatHistory");
-
-    const historyList = document.getElementById("historyList");
-
-    if (historyList) {
-        historyList.innerHTML = "";
-    }
-
-    alert("History Cleared!");
-}
-</script>
     <script src="script.js"></script>
 
 </body>
 </html>
+```
