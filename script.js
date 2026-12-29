@@ -1,8 +1,10 @@
-```javascript
-// BHARAT SEARCH - SMART SEARCH
+// ==========================================
+// BHARAT SEARCH - MAIN JAVASCRIPT
+// ==========================================
 
 const searchBox = document.getElementById("searchBox");
 
+// SMART SUGGESTIONS
 const suggestionWords = [
     "Artificial Intelligence",
     "India",
@@ -21,14 +23,23 @@ const suggestionWords = [
     "History of India"
 ];
 
-// SMART SUGGESTIONS
+
+// ==========================================
+// SHOW SEARCH SUGGESTIONS
+// ==========================================
+
 function showSuggestions() {
+
     if (!searchBox) return;
 
     const oldBox = document.getElementById("suggestionBox");
-    if (oldBox) oldBox.remove();
+
+    if (oldBox) {
+        oldBox.remove();
+    }
 
     const value = searchBox.value.trim().toLowerCase();
+
     if (!value) return;
 
     const matches = suggestionWords.filter(word =>
@@ -38,6 +49,7 @@ function showSuggestions() {
     if (matches.length === 0) return;
 
     const box = document.createElement("div");
+
     box.id = "suggestionBox";
 
     box.style.background = "#173c56";
@@ -48,71 +60,141 @@ function showSuggestions() {
     box.style.padding = "10px";
 
     matches.forEach(word => {
+
         const item = document.createElement("div");
 
         item.textContent = "🔍 " + word;
+
         item.style.padding = "12px";
         item.style.cursor = "pointer";
 
         item.onclick = function () {
+
             searchBox.value = word;
+
             box.remove();
+
             searchBharat();
+
         };
 
         box.appendChild(item);
+
     });
 
-    searchBox.parentElement.insertAdjacentElement("afterend", box);
+    searchBox.parentElement.insertAdjacentElement(
+        "afterend",
+        box
+    );
+
 }
+
+
+// ==========================================
+// SEARCH BOX EVENT
+// ==========================================
 
 if (searchBox) {
-    searchBox.addEventListener("input", showSuggestions);
+
+    searchBox.addEventListener(
+        "input",
+        showSuggestions
+    );
+
 }
 
+
+// ==========================================
 // MAIN SEARCH
+// ==========================================
+
 function searchBharat() {
-    if (!searchBox) return;
 
-    const query = searchBox.value.trim();
-
-    if (!query) {
-        alert("Please enter something to search!");
+    if (!searchBox) {
+        alert("Search box not found!");
         return;
     }
 
-    saveHistory(query);
-
-   window.location.href =
-    "results.html?q=" + encodeURIComponent(query);
-}
-
-// CATEGORY SEARCH
-function searchCategory(category) {
-    if (!searchBox) return;
-
     const query = searchBox.value.trim();
 
-    if (!query) {
+    if (query === "") {
+
         alert("Please enter something to search!");
+
+        searchBox.focus();
+
         return;
+
     }
 
     saveHistory(query);
 
     window.location.href =
-        "/results.html?q=" + encodeURIComponent(query) +
-        "&type=" + encodeURIComponent(category);
+        "results.html?q=" + encodeURIComponent(query);
+
 }
 
+
+// ==========================================
+// CATEGORY SEARCH
+// ==========================================
+
+function searchCategory(category) {
+
+    if (!searchBox) {
+        alert("Search box not found!");
+        return;
+    }
+
+    const query = searchBox.value.trim();
+
+    if (query === "") {
+
+        alert("Please enter something to search!");
+
+        searchBox.focus();
+
+        return;
+
+    }
+
+    saveHistory(query);
+
+    window.location.href =
+        "results.html?q=" +
+        encodeURIComponent(query) +
+        "&type=" +
+        encodeURIComponent(category);
+
+}
+
+
+// ==========================================
 // SAVE SEARCH HISTORY
+// ==========================================
+
 function saveHistory(query) {
-    let history = JSON.parse(
-        localStorage.getItem("bharatHistory") || "[]"
+
+    let history = [];
+
+    try {
+
+        history = JSON.parse(
+            localStorage.getItem("bharatHistory") || "[]"
+        );
+
+    } catch (error) {
+
+        history = [];
+
+    }
+
+    history = history.filter(
+        item => item !== query
     );
 
-    history = history.filter(item => item !== query);
     history.unshift(query);
+
     history = history.slice(0, 10);
 
     localStorage.setItem(
@@ -121,52 +203,95 @@ function saveHistory(query) {
     );
 
     showHistory();
+
 }
 
-// SHOW SEARCH HISTORY
+
+// ==========================================
+// SHOW RECENT SEARCHES
+// ==========================================
+
 function showHistory() {
-    const historyList = document.getElementById("historyList");
+
+    const historyList =
+        document.getElementById("historyList");
 
     if (!historyList) return;
 
-    const history = JSON.parse(
-        localStorage.getItem("bharatHistory") || "[]"
-    );
+    let history = [];
+
+    try {
+
+        history = JSON.parse(
+            localStorage.getItem("bharatHistory") || "[]"
+        );
+
+    } catch (error) {
+
+        history = [];
+
+    }
 
     historyList.innerHTML = "";
 
     history.forEach(item => {
+
         const button = document.createElement("button");
 
-        button.textContent = item;
+        button.textContent = "🔍 " + item;
+
         button.style.margin = "5px";
 
         button.onclick = function () {
+
             if (searchBox) {
+
                 searchBox.value = item;
+
                 searchBharat();
+
             }
+
         };
 
         historyList.appendChild(button);
+
     });
+
 }
 
-// CLEAR HISTORY
+
+// ==========================================
+// CLEAR SEARCH HISTORY
+// ==========================================
+
 function clearHistory() {
+
     localStorage.removeItem("bharatHistory");
 
-    const historyList = document.getElementById("historyList");
+    const historyList =
+        document.getElementById("historyList");
 
     if (historyList) {
+
         historyList.innerHTML = "";
+
     }
 
     alert("Search history cleared successfully!");
+
 }
 
-// LOAD HISTORY
-document.addEventListener("DOMContentLoaded", function () {
-    showHistory();
-});
-```
+
+// ==========================================
+// PAGE LOAD
+// ==========================================
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        showHistory();
+
+    }
+);
