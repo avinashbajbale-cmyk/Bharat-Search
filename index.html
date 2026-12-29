@@ -431,7 +431,19 @@
     </footer>
 
     <!-- JAVASCRIPT -->
+<script>
+function clearHistory() {
+    localStorage.removeItem("bharatHistory");
 
+    const historyList = document.getElementById("historyList");
+
+    if (historyList) {
+        historyList.innerHTML = "";
+    }
+
+    alert("History Cleared!");
+}
+</script>
     <script src="script.js"></script>
 
 </body>
