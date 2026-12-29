@@ -37,6 +37,8 @@
             z-index: -1;
         }
 
+        /* NAVBAR */
+
         .navbar {
             display: flex;
             justify-content: space-between;
@@ -69,6 +71,8 @@
             transform: translateY(-2px);
         }
 
+        /* MAIN */
+
         .main {
             max-width: 900px;
             margin: 90px auto 0;
@@ -85,7 +89,12 @@
             font-size: 58px;
             font-weight: 900;
             letter-spacing: 2px;
-            background: linear-gradient(90deg, #ff9933, #ffffff, #138808);
+            background: linear-gradient(
+                90deg,
+                #ff9933,
+                #ffffff,
+                #138808
+            );
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
@@ -98,24 +107,40 @@
             margin-bottom: 40px;
         }
 
+        /* SEARCH WRAPPER */
+
         .search-wrapper {
             max-width: 700px;
             margin: auto;
         }
 
+        /* PREMIUM SEARCH BOX */
+
         .search-box {
             display: flex;
             align-items: center;
-            background: #102b42;
+            background: linear-gradient(
+                135deg,
+                #102b42,
+                #173c56
+            );
             border: 2px solid #00e5ff;
             border-radius: 50px;
-            padding: 7px;
-            box-shadow: 0 0 25px rgba(0, 229, 255, 0.12);
-            transition: 0.3s;
+            padding: 8px;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        .search-box:hover {
+            border-color: #ff9933;
+            box-shadow: 0 0 25px rgba(255, 153, 51, 0.3);
+            transform: translateY(-2px);
         }
 
         .search-box:focus-within {
-            box-shadow: 0 0 30px rgba(0, 229, 255, 0.3);
+            border-color: #00e5ff;
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.4);
+            transform: scale(1.02);
         }
 
         #searchBox {
@@ -133,21 +158,35 @@
             color: #9bb6c9;
         }
 
+        /* SEARCH BUTTON */
+
         .search-btn {
-            background: #00e5ff;
+            background: linear-gradient(
+                135deg,
+                #00e5ff,
+                #00bcd4
+            );
             color: #071526;
             border: none;
             border-radius: 40px;
-            padding: 15px 25px;
+            padding: 15px 28px;
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
-            transition: 0.3s;
+            transition: all 0.3s ease;
         }
 
         .search-btn:hover {
-            background: white;
+            background: linear-gradient(
+                135deg,
+                #ff9933,
+                #ffcc00
+            );
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 153, 51, 0.4);
         }
+
+        /* CATEGORIES */
 
         .categories {
             display: flex;
@@ -173,6 +212,8 @@
             background: #173c56;
             transform: translateY(-3px);
         }
+
+        /* RECENT SEARCHES */
 
         .history-section {
             max-width: 650px;
@@ -203,11 +244,15 @@
             padding: 9px 15px;
             border-radius: 20px;
             cursor: pointer;
+            transition: 0.3s;
         }
 
         #historyList button:hover {
             border-color: #00e5ff;
+            transform: translateY(-2px);
         }
+
+        /* CLEAR HISTORY */
 
         .clear-btn {
             margin-top: 20px;
@@ -217,12 +262,15 @@
             padding: 9px 18px;
             border-radius: 20px;
             cursor: pointer;
+            transition: 0.3s;
         }
 
         .clear-btn:hover {
             background: #ff6b6b;
             color: white;
         }
+
+        /* FOOTER */
 
         footer {
             text-align: center;
@@ -237,7 +285,10 @@
             color: #00e5ff;
         }
 
+        /* MOBILE RESPONSIVE */
+
         @media (max-width: 600px) {
+
             .navbar {
                 padding: 18px 5%;
             }
@@ -267,8 +318,8 @@
             }
 
             .search-box {
-                border-radius: 20px;
                 flex-direction: column;
+                border-radius: 20px;
                 padding: 10px;
             }
 
@@ -296,87 +347,15 @@
                 padding: 20px 12px;
             }
         }
-        /* PREMIUM SEARCH BOX DESIGN */
-
-.search-box {
-    display: flex;
-    align-items: center;
-    background: linear-gradient(135deg, #102b42, #173c56);
-    border: 2px solid #00e5ff;
-    border-radius: 50px;
-    padding: 8px;
-    box-shadow: 0 0 20px rgba(0, 229, 255, 0.15);
-    transition: all 0.4s ease;
-}
-
-.search-box:hover {
-    border-color: #ff9933;
-    box-shadow: 0 0 25px rgba(255, 153, 51, 0.3);
-    transform: translateY(-2px);
-}
-
-.search-box:focus-within {
-    border-color: #00e5ff;
-    box-shadow: 0 0 35px rgba(0, 229, 255, 0.4);
-    transform: scale(1.02);
-}
-
-#searchBox {
-    flex: 1;
-    min-width: 0;
-    background: transparent;
-    border: none;
-    outline: none;
-    padding: 15px 20px;
-    color: white;
-    font-size: 17px;
-}
-
-#searchBox::placeholder {
-    color: #9bb6c9;
-}
-
-.search-btn {
-    background: linear-gradient(135deg, #00e5ff, #00bcd4);
-    color: #071526;
-    border: none;
-    border-radius: 40px;
-    padding: 15px 28px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.search-btn:hover {
-    background: linear-gradient(135deg, #ff9933, #ffcc00);
-    transform: scale(1.05);
-    box-shadow: 0 0 20px rgba(255, 153, 51, 0.4);
-}
-
-@media (max-width: 600px) {
-    .search-box {
-        flex-direction: column;
-        border-radius: 20px;
-        padding: 10px;
-    }
-
-    #searchBox {
-        width: 100%;
-        padding: 15px;
-        text-align: center;
-    }
-
-    .search-btn {
-        width: 100%;
-    }
-}
     </style>
 </head>
 
 <body>
 
+    <!-- NAVBAR -->
+
     <nav class="navbar">
+
         <div class="brand">
             🇮🇳 Bharat<span>Search</span>
         </div>
@@ -384,19 +363,27 @@
         <a href="/login.html" class="login-btn">
             🔐 Login / Sign Up
         </a>
+
     </nav>
+
+    <!-- MAIN CONTENT -->
 
     <main class="main">
 
         <div class="flag">🇮🇳</div>
 
-        <h1 class="logo">BHARAT SEARCH</h1>
+        <h1 class="logo">
+            BHARAT SEARCH
+        </h1>
 
         <p class="subtitle">
             Search the World with India's Search Engine
         </p>
 
+        <!-- SEARCH BOX -->
+
         <div class="search-wrapper">
+
             <div class="search-box">
 
                 <input
@@ -415,13 +402,28 @@
                 </button>
 
             </div>
+
         </div>
 
+        <!-- CATEGORIES -->
+
         <div class="categories">
-            <button onclick="searchCategory('images')">🖼️ Images</button>
-            <button onclick="searchCategory('videos')">🎬 Videos</button>
-            <button onclick="searchCategory('news')">📰 News</button>
+
+            <button onclick="searchCategory('images')">
+                🖼️ Images
+            </button>
+
+            <button onclick="searchCategory('videos')">
+                🎬 Videos
+            </button>
+
+            <button onclick="searchCategory('news')">
+                📰 News
+            </button>
+
         </div>
+
+        <!-- RECENT SEARCHES -->
 
         <section class="history-section">
 
@@ -440,11 +442,19 @@
 
     </main>
 
+    <!-- FOOTER -->
+
     <footer>
+
         © 2026 <span>Bharat Search</span>
+
         <br><br>
+
         Made with ❤️ in India 🇮🇳
+
     </footer>
+
+    <!-- JAVASCRIPT -->
 
     <script src="script.js"></script>
 
